@@ -1,0 +1,111 @@
+[
+  {
+    "key": "new_checkout",
+    "owner": "growth-platform",
+    "description": "Controls the React checkout summary and promo code sidebar.",
+    "status": "safe_to_remove",
+    "createdAt": "2025-06-03",
+    "expiresAt": "2025-10-01",
+    "tags": ["checkout", "web", "experiment"],
+    "notes": "Original rollout completed and old flow should be dead."
+  },
+  {
+    "key": "admin_bulk_actions_v2",
+    "owner": "ops-admin",
+    "description": "Enables batched invoice and account actions in admin.",
+    "status": "safe_to_remove",
+    "createdAt": "2025-07-12",
+    "expiresAt": "2025-11-15",
+    "tags": ["admin", "ops"]
+  },
+  {
+    "key": "invoice_pdf_redesign",
+    "owner": "billing-experience",
+    "description": "Switches invoice PDFs to the redesigned layout and metadata block.",
+    "status": "safe_to_remove",
+    "createdAt": "2025-05-18",
+    "expiresAt": "2025-09-20",
+    "tags": ["billing", "documents"]
+  },
+  {
+    "key": "search_reranker_v1",
+    "owner": "search-quality",
+    "description": "Turns on the first pass reranker for catalog search.",
+    "status": "safe_to_remove",
+    "createdAt": "2025-08-04",
+    "expiresAt": "2025-12-31",
+    "tags": ["search", "ranking"]
+  },
+  {
+    "key": "legacy_referrals_flow",
+    "owner": "growth-platform",
+    "description": "Keeps the older referrals experience reachable from account settings.",
+    "status": "safe_to_remove",
+    "createdAt": "2024-12-11",
+    "expiresAt": "2025-06-01",
+    "tags": ["referrals", "legacy"]
+  },
+  {
+    "key": "new_user_onboarding_experiment",
+    "owner": "activation",
+    "description": "Drives alternate onboarding steps for new signups.",
+    "status": "safe_to_remove",
+    "createdAt": "2025-04-22",
+    "expiresAt": "2025-08-14",
+    "tags": ["onboarding", "experiment"]
+  },
+  {
+    "key": "ops_disable_email_sends",
+    "owner": "operations",
+    "description": "Emergency kill switch for outbound transactional emails.",
+    "status": "active",
+    "createdAt": "2025-09-01",
+    "expiresAt": null,
+    "tags": ["ops", "email", "safety"]
+  },
+  {
+    "key": "worker_shadow_mode",
+    "owner": "data-platform",
+    "description": "Runs the worker in compare-only mode without mutating downstream state.",
+    "status": "active",
+    "createdAt": "2025-10-09",
+    "expiresAt": null,
+    "tags": ["worker", "shadow"]
+  },
+  {
+    "key": "api_read_replica_rollout",
+    "owner": "api-platform",
+    "description": "Gradually shifts selected read traffic to the replica client.",
+    "status": "active",
+    "createdAt": "2025-11-02",
+    "expiresAt": null,
+    "tags": ["api", "database", "rollout"]
+  },
+  {
+    "key": "new-checkout",
+    "owner": "growth-platform",
+    "description": "Legacy alias key for checkout toggles still used in older components.",
+    "status": "alias_variant",
+    "createdAt": "2025-06-05",
+    "expiresAt": "2025-10-01",
+    "tags": ["checkout", "alias"]
+  },
+  {
+    "key": "SEARCH_RERANKER_V1",
+    "owner": "search-quality",
+    "description": "Uppercase variant still referenced by older worker utilities.",
+    "status": "alias_variant",
+    "createdAt": "2025-08-08",
+    "expiresAt": "2025-12-31",
+    "tags": ["search", "alias"]
+  },
+  {
+    "key": "referrals.revamp",
+    "owner": "growth-platform",
+    "description": "Dot-delimited referral key left over from a previous registry format.",
+    "status": "alias_variant",
+    "createdAt": "2025-01-06",
+    "expiresAt": "2025-06-01",
+    "tags": ["referrals", "alias"]
+  }
+]

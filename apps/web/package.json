@@ -1,0 +1,20 @@
+{
+  "name": "@feature-flag-removal-sandbox/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "lint": "eslint . --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@feature-flag-removal-sandbox/analytics": "workspace:*",
+    "@feature-flag-removal-sandbox/feature-flags": "workspace:*",
+    "@feature-flag-removal-sandbox/shared": "workspace:*",
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

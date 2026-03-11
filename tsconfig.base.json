@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": true,
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@feature-flag-removal-sandbox/feature-flags": ["packages/feature-flags/src/index.ts"],
+      "@feature-flag-removal-sandbox/analytics": ["packages/analytics/src/index.ts"],
+      "@feature-flag-removal-sandbox/shared": ["packages/shared/src/index.ts"]
+    }
+  }
+}

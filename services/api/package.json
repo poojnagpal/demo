@@ -1,0 +1,19 @@
+{
+  "name": "@feature-flag-removal-sandbox/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -b",
+    "lint": "eslint src --ext .ts",
+    "test": "vitest run",
+    "typecheck": "tsc -b --pretty false"
+  },
+  "dependencies": {
+    "@feature-flag-removal-sandbox/analytics": "workspace:*",
+    "@feature-flag-removal-sandbox/feature-flags": "workspace:*",
+    "@feature-flag-removal-sandbox/shared": "workspace:*",
+    "express": "^5.0.1"
+  }
+}

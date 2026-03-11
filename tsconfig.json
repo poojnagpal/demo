@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./packages/feature-flags" },
+    { "path": "./packages/analytics" },
+    { "path": "./services/api" },
+    { "path": "./services/worker" },
+    { "path": "./apps/admin" }
+  ]
+}
