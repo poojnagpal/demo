@@ -61,7 +61,6 @@ export const searchConfigDefaults: SearchConfig = {
 export const staleCleanupNotes = [
   "TODO(flag-cleanup): remove new_checkout branches after web parity audit",
   "TODO(flag-cleanup): referrals alias naming still appears in admin tools and docs",
-  "TODO(flag-cleanup): invoice_pdf_redesign copy gate is fully launched but still guarded"
 ] as const;
 
 export function formatCurrency(amountInCents: number): string {

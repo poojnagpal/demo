@@ -69,17 +69,12 @@ export function buildCheckoutResponse() {
 
 dashboardRouter.get("/dashboard", (_request, response) => {
   const useReplicaReads = flagGate.isEnabled("api_read_replica_rollout");
-  const invoicePdfRedesign = isFeatureEnabled("invoice_pdf_redesign", {
-    appName: "api",
-    environment: "local"
-  });
   const searchConfig = getSearchConfig();
 
   analytics.track({
     name: "api_dashboard_requested",
     properties: {
       useReplicaReads,
-      invoicePdfRedesign,
       searchProvider: searchConfig.providerName
     }
   });
@@ -89,7 +84,6 @@ dashboardRouter.get("/dashboard", (_request, response) => {
     summary: {
       totalInvoices: invoices.length,
       useReplicaReads,
-      invoicePdfRedesign,
       searchConfig
     },
     invoices: invoices.map((invoice) => ({

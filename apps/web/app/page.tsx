@@ -8,10 +8,6 @@ export default function HomePage() {
     appName: "web",
     environment: "local"
   });
-  const invoicePdfRedesign = isFeatureEnabled("invoice_pdf_redesign", {
-    appName: "web",
-    environment: "local"
-  });
 
   return (
     <main className="page-shell">
@@ -27,9 +23,7 @@ export default function HomePage() {
             <span className="hero-pill">
               Onboarding experiment {onboardingExperiment ? "still rendering" : "retired"}
             </span>
-            <span className="hero-pill">
-              Invoice UI {invoicePdfRedesign ? "still checks redesign flag" : "legacy copy"}
-            </span>
+            <span className="hero-pill">Invoice UI still checks redesign flag</span>
             <span className="hero-pill">No auth, no database, all mock state</span>
           </div>
         </section>

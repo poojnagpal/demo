@@ -19,10 +19,6 @@ const flagGate = createFlagGate({
 });
 const bulkActionsEnabled = flagGate.isEnabled("admin_bulk_actions_v2");
 
-const invoicePdfRedesign = isFeatureEnabled("invoice_pdf_redesign", {
-  appName: "admin",
-  environment: "local"
-});
 const referralsAlias = isFeatureEnabled("referrals.revamp", {
   appName: "admin",
   environment: "local"
@@ -37,7 +33,6 @@ export function App() {
     name: "admin_dashboard_loaded",
     properties: {
       bulkActionsEnabled,
-      invoicePdfRedesign,
       referralsAlias
     }
   });
@@ -60,7 +55,7 @@ export function App() {
           <span className="badge">
             Bulk actions {bulkActionsEnabled ? "enabled" : "disabled"}
           </span>
-          <span className="badge">Invoice PDF redesign {invoicePdfRedesign ? "active" : "off"}</span>
+          <span className="badge">Invoice PDF redesign active</span>
           <span className="badge">Referrals tools {referralsMode}</span>
           <span className="badge">{activeFlags.length} active operational flags</span>
         </div>
@@ -73,7 +68,6 @@ export function App() {
           <h2>{bulkActionLabel}</h2>
           <ul>
             <li>Table footer still checks `admin_bulk_actions_v2` before rendering select-all.</li>
-            <li>Invoice export toast still changes wording under `invoice_pdf_redesign`.</li>
             <li>Referrals maintenance links still read `referrals.revamp` in one badge component.</li>
           </ul>
           {/* TODO(flag-cleanup): bulk action footer is fully launched but still wrapped for no reason */}

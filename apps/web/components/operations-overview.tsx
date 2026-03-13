@@ -60,10 +60,6 @@ export function OperationsOverview() {
     appName: "web",
     environment: "local"
   });
-  const invoicePdfRedesign = isFeatureEnabled("invoice_pdf_redesign", {
-    appName: "web",
-    environment: "local"
-  });
 
   trackCheckoutViewed(analytics, {
     newCheckout: hasNewCheckout,
@@ -124,7 +120,7 @@ export function OperationsOverview() {
         <p className="muted">Invoice UI</p>
         <div className="metric">{pendingInvoices} invoices need export review</div>
         <p className="muted">
-          Export drawer uses {invoicePdfRedesign ? "new metadata block copy" : "legacy PDF messaging"}.
+          Export drawer uses new metadata block copy.
         </p>
       </section>
 
