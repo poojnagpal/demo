@@ -27,7 +27,6 @@ export interface RegistryFlag {
 }
 
 const aliasGroups = [
-  ["new_checkout", "new-checkout"],
   ["search_reranker_v1", "SEARCH_RERANKER_V1"],
   ["legacy_referrals_flow", "referrals.revamp"]
 ] as const;

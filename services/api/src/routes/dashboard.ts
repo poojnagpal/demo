@@ -2,7 +2,6 @@ import { Router, type Router as ExpressRouter } from "express";
 
 import {
   createAnalyticsClient,
-  trackCheckoutViewed,
   trackFlagExposure
 } from "@feature-flag-removal-sandbox/analytics";
 import { createFlagGate, getAllFlags, isFeatureEnabled } from "@feature-flag-removal-sandbox/feature-flags";
@@ -46,24 +45,11 @@ export function sendTransactionalEmail() {
 }
 
 export function buildCheckoutResponse() {
-  const newCheckout = flagGate.isEnabled("new_checkout");
-  const legacyAlias = isFeatureEnabled("new-checkout", {
-    appName: "api",
-    environment: "local"
-  });
-
-  trackCheckoutViewed(analytics, {
-    newCheckout,
-    aliasChecked: legacyAlias,
-    cartValue: checkoutDraft.cartTotalInCents
-  });
-
   return {
     accountId: checkoutDraft.accountId,
-    flow: newCheckout ? "react-summary" : "legacy-review",
-    promoSidebar: newCheckout && checkoutDraft.hasPromoCode,
-    aliasStillProbed: legacyAlias,
-    ctaLabel: newCheckout ? "Review order" : "Continue to review"
+    flow: "react-summary",
+    promoSidebar: checkoutDraft.hasPromoCode,
+    ctaLabel: "Review order"
   };
 }
 

@@ -16,7 +16,6 @@ describe("api app", () => {
     const emailPayload = sendTransactionalEmail();
 
     expect(checkoutPayload.flow).toBe("react-summary");
-    expect(checkoutPayload.aliasStillProbed).toBe(true);
     expect(searchPayload.rerankerEnabled).toBe(true);
     expect(emailPayload.status).toBe("queued");
   });

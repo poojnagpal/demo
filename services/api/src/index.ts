@@ -15,14 +15,6 @@ export function createApp(): Express {
     response.json({
       ok: true,
       flags: {
-        newCheckout: isFeatureEnabled("new_checkout", {
-          appName: "api",
-          environment: "local"
-        }),
-        legacyCheckoutAlias: isFeatureEnabled("new-checkout", {
-          appName: "api",
-          environment: "local"
-        }),
         replicaRollout: isFeatureEnabled("api_read_replica_rollout", {
           appName: "api",
           environment: "local"

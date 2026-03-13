@@ -28,7 +28,7 @@ describe("analytics client", () => {
       environment: "local"
     });
 
-    trackFlagExposure(client, "new_checkout", { surface: "checkout" });
+    trackFlagExposure(client, "admin_bulk_actions_v2", { surface: "admin" });
     trackCheckoutViewed(client, {
       newCheckout: true,
       aliasChecked: true,

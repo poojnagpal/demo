@@ -36,11 +36,6 @@ export const mockReleaseSummaries: ReleaseSummary[] = [
     impactedFlags: ["admin_bulk_actions_v2", "ops_disable_email_sends"]
   },
   {
-    releaseId: "rel-2026-02-27",
-    highlight: "Checkout instrumentation patch",
-    impactedFlags: ["new_checkout", "new-checkout"]
-  },
-  {
     releaseId: "rel-2026-03-06",
     highlight: "Search ranking tuning trial",
     impactedFlags: ["search_reranker_v1", "SEARCH_RERANKER_V1"]
@@ -59,7 +54,6 @@ export const searchConfigDefaults: SearchConfig = {
 };
 
 export const staleCleanupNotes = [
-  "TODO(flag-cleanup): remove new_checkout branches after web parity audit",
   "TODO(flag-cleanup): referrals alias naming still appears in admin tools and docs",
   "TODO(flag-cleanup): invoice_pdf_redesign copy gate is fully launched but still guarded"
 ] as const;
