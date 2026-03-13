@@ -46,15 +46,6 @@
     "tags": ["referrals", "legacy"]
   },
   {
-    "key": "new_user_onboarding_experiment",
-    "owner": "activation",
-    "description": "Drives alternate onboarding steps for new signups.",
-    "status": "safe_to_remove",
-    "createdAt": "2025-04-22",
-    "expiresAt": "2025-08-14",
-    "tags": ["onboarding", "experiment"]
-  },
-  {
     "key": "ops_disable_email_sends",
     "owner": "operations",
     "description": "Emergency kill switch for outbound transactional emails.",

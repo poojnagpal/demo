@@ -4,10 +4,6 @@ import { OperationsOverview } from "../components/operations-overview";
 
 export default function HomePage() {
   const removableFlags = getAllFlags().filter((flag) => flag.status === "safe_to_remove");
-  const onboardingExperiment = isFeatureEnabled("new_user_onboarding_experiment", {
-    appName: "web",
-    environment: "local"
-  });
   const invoicePdfRedesign = isFeatureEnabled("invoice_pdf_redesign", {
     appName: "web",
     environment: "local"
@@ -25,7 +21,7 @@ export default function HomePage() {
           <div className="hero-meta">
             <span className="hero-pill">{removableFlags.length} removable flags in registry</span>
             <span className="hero-pill">
-              Onboarding experiment {onboardingExperiment ? "still rendering" : "retired"}
+              Onboarding experiment still rendering
             </span>
             <span className="hero-pill">
               Invoice UI {invoicePdfRedesign ? "still checks redesign flag" : "legacy copy"}
