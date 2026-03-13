@@ -3,8 +3,8 @@ import {
   trackFlagExposure,
   trackReferralEvent
 } from "@feature-flag-removal-sandbox/analytics";
-import { createFlagGate, isFeatureEnabled } from "@feature-flag-removal-sandbox/feature-flags";
-import { byMostRecentDate, searchConfigDefaults } from "@feature-flag-removal-sandbox/shared";
+import { createFlagGate } from "@feature-flag-removal-sandbox/feature-flags";
+import { byMostRecentDate } from "@feature-flag-removal-sandbox/shared";
 
 interface SearchJob {
   jobId: string;
@@ -43,13 +43,6 @@ const pendingJobs: SearchJob[] = byMostRecentDate([
   }
 ]);
 
-function shouldUseSearchReranker(): boolean {
-  const envAliasEnabled = process.env.SEARCH_RERANKER_V1 === "1";
-  const canonicalFlagEnabled = flagGate.isEnabled("search_reranker_v1");
-
-  return envAliasEnabled || canonicalFlagEnabled;
-}
-
 function processJob(job: SearchJob, options: { shadowMode: boolean; rerankerEnabled: boolean }) {
   if (job.source === "referrals") {
     trackReferralEvent(analytics, "referrals.legacy_link_shown", {
@@ -67,11 +60,7 @@ function processJob(job: SearchJob, options: { shadowMode: boolean; rerankerEnab
 
 export function runWorkerCycle(): { mode: string; processedJobs: number; usedReranker: boolean } {
   const workerShadowMode = flagGate.isEnabled("worker_shadow_mode");
-  const searchAliasEnabled = isFeatureEnabled("SEARCH_RERANKER_V1", {
-    appName: "worker",
-    environment: "local"
-  });
-  const rerankerEnabled = shouldUseSearchReranker();
+  const rerankerEnabled = true;
   const processed = pendingJobs.map((job) =>
     processJob(job, {
       shadowMode: workerShadowMode,
@@ -83,9 +72,7 @@ export function runWorkerCycle(): { mode: string; processedJobs: number; usedRer
     name: "worker_cycle_completed",
     properties: {
       workerShadowMode,
-      searchAliasEnabled,
-      processedJobs: pendingJobs.length,
-      rerankerEnvVar: searchConfigDefaults.rerankerEnvVar
+      processedJobs: pendingJobs.length
     }
   });
   trackFlagExposure(analytics, "worker_shadow_mode", { workerShadowMode });
@@ -101,9 +88,6 @@ if (process.env.NODE_ENV !== "test" && process.env.VITEST !== "true") {
   const result = runWorkerCycle();
 
   console.log(
-    `[worker] mode=${result.mode} processedJobs=${result.processedJobs} searchAlias=${isFeatureEnabled("SEARCH_RERANKER_V1", {
-      appName: "worker",
-      environment: "local"
-    })} usedReranker=${result.usedReranker}`
+    `[worker] mode=${result.mode} processedJobs=${result.processedJobs} usedReranker=${result.usedReranker}`
   );
 }

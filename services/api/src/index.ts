@@ -1,6 +1,6 @@
 import express, { type Express } from "express";
 
-import { getFlagMetadata, isFeatureEnabled } from "@feature-flag-removal-sandbox/feature-flags";
+import { isFeatureEnabled } from "@feature-flag-removal-sandbox/feature-flags";
 import { staleCleanupNotes } from "@feature-flag-removal-sandbox/shared";
 
 import { dashboardRouter } from "./routes/dashboard.js";
@@ -27,7 +27,6 @@ export function createApp(): Express {
           appName: "api",
           environment: "local"
         }),
-        searchAlias: getFlagMetadata("SEARCH_RERANKER_V1")?.status ?? "missing",
         staleCleanupNotes
       }
     });

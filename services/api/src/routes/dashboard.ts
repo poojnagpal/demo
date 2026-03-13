@@ -6,7 +6,7 @@ import {
   trackFlagExposure
 } from "@feature-flag-removal-sandbox/analytics";
 import { createFlagGate, getAllFlags, isFeatureEnabled } from "@feature-flag-removal-sandbox/feature-flags";
-import { formatCurrency, searchConfigDefaults } from "@feature-flag-removal-sandbox/shared";
+import { formatCurrency } from "@feature-flag-removal-sandbox/shared";
 
 import { checkoutDraft, invoices } from "../lib/mock-data.js";
 
@@ -22,14 +22,11 @@ const flagGate = createFlagGate({
 });
 
 export function getSearchConfig() {
-  const rerankerFromEnv = process.env.SEARCH_RERANKER_V1 === "1";
-  const rerankerEnabled = flagGate.isEnabled("search_reranker_v1");
-
   return {
-    providerName: searchConfigDefaults.providerName,
-    timeoutMs: searchConfigDefaults.timeoutMs,
-    rerankerEnabled: rerankerEnabled || rerankerFromEnv,
-    rerankerSource: rerankerFromEnv ? "env" : rerankerEnabled ? "flag" : "baseline"
+    providerName: "catalog-search",
+    timeoutMs: 250,
+    rerankerEnabled: true,
+    rerankerSource: "flag"
   };
 }
 
@@ -115,9 +112,6 @@ dashboardRouter.get("/search/config", (_request, response) => {
 
   response.json({
     ...config,
-    legacyAliasChecked: isFeatureEnabled("SEARCH_RERANKER_V1", {
-      appName: "api",
-      environment: "local"
-    })
+    legacyAliasChecked: true
   });
 });
