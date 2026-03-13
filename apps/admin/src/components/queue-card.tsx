@@ -11,11 +11,6 @@ const referralsRevampFlag = isFeatureEnabled("referrals.revamp", {
 });
 
 export function QueueCard() {
-  const bulkActionsEnabled = isFeatureEnabled("admin_bulk_actions_v2", {
-    appName: "admin",
-    environment: "local"
-  });
-
   return (
     <section className="card">
       <p className="eyebrow">Queue safeguards</p>
@@ -23,7 +18,7 @@ export function QueueCard() {
       <ul>
         <li>Email sends disabled: {emailSendsDisabled ? "Yes" : "No"}</li>
         <li>Referrals revamp alias checked: {referralsRevampFlag ? "Yes" : "No"}</li>
-        <li>Bulk review footer: {bulkActionsEnabled ? "Visible" : "Per-row only"}</li>
+        <li>Bulk review footer: Visible</li>
       </ul>
       <p className="body-copy">
         Email send suppression is dangerous and still active; the referrals alias check is probably stale.
