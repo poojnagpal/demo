@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { createAnalyticsClient, trackCheckoutViewed, trackFlagExposure, trackReferralEvent } from "./index";
+import { createAnalyticsClient, trackCheckoutViewed, trackFlagExposure } from "./index";
 
 describe("analytics client", () => {
   it("buffers local events", () => {
@@ -34,16 +34,11 @@ describe("analytics client", () => {
       aliasChecked: true,
       cartValue: 18240
     });
-    trackReferralEvent(client, "referrals.revamp_banner_seen", {
-      source: "account_settings"
-    });
-
     const events = client.flush();
 
     expect(events.map((event) => event.name)).toEqual([
       "feature_flag_exposed",
-      "checkout_v2_loaded",
-      "referrals.revamp_banner_seen"
+      "checkout_v2_loaded"
     ]);
   });
 });

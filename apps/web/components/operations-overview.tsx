@@ -1,8 +1,7 @@
 import {
   createAnalyticsClient,
   trackCheckoutViewed,
-  trackFlagExposure,
-  trackReferralEvent
+  trackFlagExposure
 } from "@feature-flag-removal-sandbox/analytics";
 import { createFlagGate, isFeatureEnabled } from "@feature-flag-removal-sandbox/feature-flags";
 import {
@@ -52,14 +51,6 @@ export function OperationsOverview() {
   const hasNewCheckout = flagGate.isEnabled("new_checkout");
   const stillCheckingLegacyAlias = flagGate.getSnapshot("new-checkout").enabled;
   const onboardingExperiment = flagGate.isEnabled("new_user_onboarding_experiment");
-  const showLegacyReferrals = isFeatureEnabled("legacy_referrals_flow", {
-    appName: "web",
-    environment: "local"
-  });
-  const referralsRevampAlias = isFeatureEnabled("referrals.revamp", {
-    appName: "web",
-    environment: "local"
-  });
   const invoicePdfRedesign = isFeatureEnabled("invoice_pdf_redesign", {
     appName: "web",
     environment: "local"
@@ -70,14 +61,6 @@ export function OperationsOverview() {
     aliasChecked: stillCheckingLegacyAlias,
     cartValue
   });
-  trackReferralEvent(
-    analytics,
-    showLegacyReferrals ? "referrals.legacy_link_shown" : "referrals.revamp_banner_seen",
-    {
-      aliasFlag: referralsRevampAlias
-    }
-  );
-
   return (
     <div className="panel-grid">
       <section className="panel">
@@ -109,12 +92,9 @@ export function OperationsOverview() {
 
       <section className="panel">
         <p className="muted">Referral routing</p>
-        <div className="metric">{showLegacyReferrals ? "Legacy still visible" : "Revamp only"}</div>
+        <div className="metric">Legacy still visible</div>
         <p className="muted">
           Account settings keeps a fallback entry point while referral screens are being cleaned up.
-        </p>
-        <p className="muted">
-          Alias probe `referrals.revamp`: {referralsRevampAlias ? "still evaluated" : "not evaluated"}.
         </p>
       </section>
 
