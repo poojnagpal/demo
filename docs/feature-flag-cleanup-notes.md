@@ -24,7 +24,6 @@ Current scripts in `scripts/` are placeholders and only report metadata or likel
 - `legacy_referrals_flow` still appears in stale docs and tests, and some admin analytics still emit `referrals.revamp` naming.
 - `invoice_pdf_redesign` mostly affects copy now, but it still survives in web and admin UI branches.
 - `ops_disable_email_sends` is an active safety kill switch and should not be removed casually.
-- `worker_shadow_mode` is active and ambiguous because it changes whether background jobs mutate state.
 - `api_read_replica_rollout` exists in metadata and only appears in a few backend checks; low reference count does not mean safe removal.
 
 ## Cleanup warnings
