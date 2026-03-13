@@ -1,6 +1,5 @@
 import {
   createAnalyticsClient,
-  trackFlagExposure,
   trackReferralEvent
 } from "@feature-flag-removal-sandbox/analytics";
 import { createFlagGate, isFeatureEnabled } from "@feature-flag-removal-sandbox/feature-flags";
@@ -50,23 +49,21 @@ function shouldUseSearchReranker(): boolean {
   return envAliasEnabled || canonicalFlagEnabled;
 }
 
-function processJob(job: SearchJob, options: { shadowMode: boolean; rerankerEnabled: boolean }) {
+function processJob(job: SearchJob, options: { rerankerEnabled: boolean }) {
   if (job.source === "referrals") {
     trackReferralEvent(analytics, "referrals.legacy_link_shown", {
-      workerJobId: job.jobId,
-      shadowMode: options.shadowMode
+      workerJobId: job.jobId
     });
   }
 
   return {
     jobId: job.jobId,
-    applied: !options.shadowMode,
+    applied: false,
     usedReranker: options.rerankerEnabled && job.source === "search"
   };
 }
 
 export function runWorkerCycle(): { mode: string; processedJobs: number; usedReranker: boolean } {
-  const workerShadowMode = flagGate.isEnabled("worker_shadow_mode");
   const searchAliasEnabled = isFeatureEnabled("SEARCH_RERANKER_V1", {
     appName: "worker",
     environment: "local"
@@ -74,7 +71,6 @@ export function runWorkerCycle(): { mode: string; processedJobs: number; usedRer
   const rerankerEnabled = shouldUseSearchReranker();
   const processed = pendingJobs.map((job) =>
     processJob(job, {
-      shadowMode: workerShadowMode,
       rerankerEnabled
     })
   );
@@ -82,16 +78,14 @@ export function runWorkerCycle(): { mode: string; processedJobs: number; usedRer
   analytics.track({
     name: "worker_cycle_completed",
     properties: {
-      workerShadowMode,
       searchAliasEnabled,
       processedJobs: pendingJobs.length,
       rerankerEnvVar: searchConfigDefaults.rerankerEnvVar
     }
   });
-  trackFlagExposure(analytics, "worker_shadow_mode", { workerShadowMode });
 
   return {
-    mode: workerShadowMode ? "shadow" : "apply",
+    mode: "shadow",
     processedJobs: processed.length,
     usedReranker: processed.some((job) => job.usedReranker)
   };

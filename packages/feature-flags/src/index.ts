@@ -16,8 +16,7 @@ const defaultEnabledFlags = new Set<string>([
   "invoice_pdf_redesign",
   "search_reranker_v1",
   "legacy_referrals_flow",
-  "new_user_onboarding_experiment",
-  "worker_shadow_mode"
+  "new_user_onboarding_experiment"
 ]);
 
 export function getAllFlags(): FlagMetadata[] {
