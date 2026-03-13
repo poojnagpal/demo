@@ -19,15 +19,6 @@
     "tags": ["admin", "ops"]
   },
   {
-    "key": "invoice_pdf_redesign",
-    "owner": "billing-experience",
-    "description": "Switches invoice PDFs to the redesigned layout and metadata block.",
-    "status": "safe_to_remove",
-    "createdAt": "2025-05-18",
-    "expiresAt": "2025-09-20",
-    "tags": ["billing", "documents"]
-  },
-  {
     "key": "search_reranker_v1",
     "owner": "search-quality",
     "description": "Turns on the first pass reranker for catalog search.",

@@ -13,7 +13,6 @@ const defaultEnabledFlags = new Set<string>([
   "new_checkout",
   "new-checkout",
   "admin_bulk_actions_v2",
-  "invoice_pdf_redesign",
   "search_reranker_v1",
   "legacy_referrals_flow",
   "new_user_onboarding_experiment",

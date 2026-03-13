@@ -17,6 +17,6 @@ describe("shared utilities", () => {
   });
 
   it("ships stale cleanup notes for docs and UI copy", () => {
-    expect(staleCleanupNotes.some((note) => note.includes("invoice_pdf_redesign"))).toBe(true);
+    expect(staleCleanupNotes.some((note) => note.includes("new_checkout"))).toBe(true);
   });
 });
