@@ -61,14 +61,3 @@ export function trackCheckoutViewed(
     }
   });
 }
-
-export function trackReferralEvent(
-  client: AnalyticsClient,
-  eventName: "referrals.legacy_link_shown" | "referrals.revamp_banner_seen",
-  properties: AnalyticsEvent["properties"] = {}
-): void {
-  client.track({
-    name: eventName,
-    properties
-  });
-}

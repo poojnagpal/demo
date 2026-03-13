@@ -1,7 +1,6 @@
 import {
   createAnalyticsClient,
-  trackFlagExposure,
-  trackReferralEvent
+  trackFlagExposure
 } from "@feature-flag-removal-sandbox/analytics";
 import { createFlagGate, isFeatureEnabled } from "@feature-flag-removal-sandbox/feature-flags";
 import { byMostRecentDate, searchConfigDefaults } from "@feature-flag-removal-sandbox/shared";
@@ -51,13 +50,6 @@ function shouldUseSearchReranker(): boolean {
 }
 
 function processJob(job: SearchJob, options: { shadowMode: boolean; rerankerEnabled: boolean }) {
-  if (job.source === "referrals") {
-    trackReferralEvent(analytics, "referrals.legacy_link_shown", {
-      workerJobId: job.jobId,
-      shadowMode: options.shadowMode
-    });
-  }
-
   return {
     jobId: job.jobId,
     applied: !options.shadowMode,

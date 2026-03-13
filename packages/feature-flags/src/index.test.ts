@@ -4,7 +4,7 @@ import { createFlagGate, getAllFlags, getFlagMetadata, isFeatureEnabled, normali
 
 describe("feature flag helpers", () => {
   it("returns all seeded flags", () => {
-    expect(getAllFlags()).toHaveLength(12);
+    expect(getAllFlags()).toHaveLength(10);
   });
 
   it("finds metadata by key", () => {
@@ -13,7 +13,6 @@ describe("feature flag helpers", () => {
 
   it("normalizes alias keys for stale callers", () => {
     expect(normalizeFlagKey("new-checkout")).toBe("new_checkout");
-    expect(normalizeFlagKey("referrals.revamp")).toBe("legacy_referrals_flow");
   });
 
   it("treats staging email kill switch as enabled", () => {

@@ -37,15 +37,6 @@
     "tags": ["search", "ranking"]
   },
   {
-    "key": "legacy_referrals_flow",
-    "owner": "growth-platform",
-    "description": "Keeps the older referrals experience reachable from account settings.",
-    "status": "safe_to_remove",
-    "createdAt": "2024-12-11",
-    "expiresAt": "2025-06-01",
-    "tags": ["referrals", "legacy"]
-  },
-  {
     "key": "new_user_onboarding_experiment",
     "owner": "activation",
     "description": "Drives alternate onboarding steps for new signups.",
@@ -98,14 +89,5 @@
     "createdAt": "2025-08-08",
     "expiresAt": "2025-12-31",
     "tags": ["search", "alias"]
-  },
-  {
-    "key": "referrals.revamp",
-    "owner": "growth-platform",
-    "description": "Dot-delimited referral key left over from a previous registry format.",
-    "status": "alias_variant",
-    "createdAt": "2025-01-06",
-    "expiresAt": "2025-06-01",
-    "tags": ["referrals", "alias"]
   }
 ]
