@@ -1,7 +1,6 @@
 import {
   createAnalyticsClient,
   trackCheckoutViewed,
-  trackFlagExposure,
   trackReferralEvent
 } from "@feature-flag-removal-sandbox/analytics";
 import { createFlagGate, isFeatureEnabled } from "@feature-flag-removal-sandbox/feature-flags";
@@ -9,7 +8,6 @@ import {
   checkoutCopy,
   formatCurrency,
   mockReleaseSummaries,
-  searchConfigDefaults,
   staleCleanupNotes
 } from "@feature-flag-removal-sandbox/shared";
 
@@ -26,24 +24,10 @@ const flagGate = createFlagGate({
 });
 
 function SearchStatus() {
-  const rerankerFromEnv = process.env.SEARCH_RERANKER_V1 === "1";
-  const rerankerEnabled = isFeatureEnabled("search_reranker_v1", {
-    appName: "web",
-    environment: "local"
-  });
-
-  trackFlagExposure(analytics, searchConfigDefaults.rerankerEnvVar, {
-    rerankerFromEnv,
-    rerankerEnabled
-  });
-
   return (
     <section className="panel">
       <p className="muted">Search tuning</p>
-      <div className="metric">{rerankerEnabled || rerankerFromEnv ? "Reranker warm" : "Baseline only"}</div>
-      <p className="muted">
-        Search still checks both `search_reranker_v1` and `process.env.SEARCH_RERANKER_V1`.
-      </p>
+      <div className="metric">Reranker warm</div>
     </section>
   );
 }

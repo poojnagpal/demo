@@ -4,7 +4,7 @@ import { createFlagGate, getAllFlags, getFlagMetadata, isFeatureEnabled, normali
 
 describe("feature flag helpers", () => {
   it("returns all seeded flags", () => {
-    expect(getAllFlags()).toHaveLength(12);
+    expect(getAllFlags()).toHaveLength(10);
   });
 
   it("finds metadata by key", () => {

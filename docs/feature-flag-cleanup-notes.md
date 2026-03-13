@@ -20,7 +20,6 @@ Current scripts in `scripts/` are placeholders and only report metadata or likel
 ## Messy examples intentionally left in place
 
 - `new_checkout` is effectively launched, but checkout UI and API code still branch on both `new_checkout` and `new-checkout`.
-- `search_reranker_v1` is checked through helpers, while older code still reads `process.env.SEARCH_RERANKER_V1` and the alias key `SEARCH_RERANKER_V1`.
 - `legacy_referrals_flow` still appears in stale docs and tests, and some admin analytics still emit `referrals.revamp` naming.
 - `invoice_pdf_redesign` mostly affects copy now, but it still survives in web and admin UI branches.
 - `ops_disable_email_sends` is an active safety kill switch and should not be removed casually.

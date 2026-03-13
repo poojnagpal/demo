@@ -28,7 +28,6 @@ export interface RegistryFlag {
 
 const aliasGroups = [
   ["new_checkout", "new-checkout"],
-  ["search_reranker_v1", "SEARCH_RERANKER_V1"],
   ["legacy_referrals_flow", "referrals.revamp"]
 ] as const;
 
@@ -81,10 +80,6 @@ export function getAliasVariants(flagKey: string, registryFlags: RegistryFlag[])
     if (registryFlag.key.toLowerCase() === flagKey.toLowerCase()) {
       variants.add(registryFlag.key);
     }
-  }
-
-  if (flagKey === "search_reranker_v1" || flagKey === "SEARCH_RERANKER_V1") {
-    variants.add("process.env.SEARCH_RERANKER_V1");
   }
 
   return [...variants].filter((variant) => registryKeys.has(variant) || variant.startsWith("process.env.")).sort();

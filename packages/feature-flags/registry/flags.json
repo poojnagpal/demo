@@ -28,15 +28,6 @@
     "tags": ["billing", "documents"]
   },
   {
-    "key": "search_reranker_v1",
-    "owner": "search-quality",
-    "description": "Turns on the first pass reranker for catalog search.",
-    "status": "safe_to_remove",
-    "createdAt": "2025-08-04",
-    "expiresAt": "2025-12-31",
-    "tags": ["search", "ranking"]
-  },
-  {
     "key": "legacy_referrals_flow",
     "owner": "growth-platform",
     "description": "Keeps the older referrals experience reachable from account settings.",
@@ -89,15 +80,6 @@
     "createdAt": "2025-06-05",
     "expiresAt": "2025-10-01",
     "tags": ["checkout", "alias"]
-  },
-  {
-    "key": "SEARCH_RERANKER_V1",
-    "owner": "search-quality",
-    "description": "Uppercase variant still referenced by older worker utilities.",
-    "status": "alias_variant",
-    "createdAt": "2025-08-08",
-    "expiresAt": "2025-12-31",
-    "tags": ["search", "alias"]
   },
   {
     "key": "referrals.revamp",

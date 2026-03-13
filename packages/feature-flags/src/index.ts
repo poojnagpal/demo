@@ -5,7 +5,6 @@ import flags from "../registry/flags.json";
 const registry = flags as FlagMetadata[];
 const aliasMap: Record<string, string> = {
   "new-checkout": "new_checkout",
-  SEARCH_RERANKER_V1: "search_reranker_v1",
   "referrals.revamp": "legacy_referrals_flow"
 };
 
@@ -14,7 +13,6 @@ const defaultEnabledFlags = new Set<string>([
   "new-checkout",
   "admin_bulk_actions_v2",
   "invoice_pdf_redesign",
-  "search_reranker_v1",
   "legacy_referrals_flow",
   "new_user_onboarding_experiment",
   "worker_shadow_mode"

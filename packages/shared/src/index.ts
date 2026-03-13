@@ -24,7 +24,6 @@ export interface ReleaseSummary {
 }
 
 export interface SearchConfig {
-  rerankerEnvVar: string;
   timeoutMs: number;
   providerName: string;
 }
@@ -43,7 +42,7 @@ export const mockReleaseSummaries: ReleaseSummary[] = [
   {
     releaseId: "rel-2026-03-06",
     highlight: "Search ranking tuning trial",
-    impactedFlags: ["search_reranker_v1", "SEARCH_RERANKER_V1"]
+    impactedFlags: []
   }
 ];
 
@@ -53,7 +52,6 @@ export const checkoutCopy = {
 } as const;
 
 export const searchConfigDefaults: SearchConfig = {
-  rerankerEnvVar: "SEARCH_RERANKER_V1",
   timeoutMs: 250,
   providerName: "catalog-search"
 };
