@@ -10,15 +10,6 @@
     "notes": "Original rollout completed and old flow should be dead."
   },
   {
-    "key": "admin_bulk_actions_v2",
-    "owner": "ops-admin",
-    "description": "Enables batched invoice and account actions in admin.",
-    "status": "safe_to_remove",
-    "createdAt": "2025-07-12",
-    "expiresAt": "2025-11-15",
-    "tags": ["admin", "ops"]
-  },
-  {
     "key": "invoice_pdf_redesign",
     "owner": "billing-experience",
     "description": "Switches invoice PDFs to the redesigned layout and metadata block.",

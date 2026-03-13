@@ -33,7 +33,7 @@ export const mockReleaseSummaries: ReleaseSummary[] = [
   {
     releaseId: "rel-2026-02-18",
     highlight: "Admin bulk action migration cleanup",
-    impactedFlags: ["admin_bulk_actions_v2", "ops_disable_email_sends"]
+    impactedFlags: ["ops_disable_email_sends"]
   },
   {
     releaseId: "rel-2026-02-27",

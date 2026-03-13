@@ -1,9 +1,8 @@
 import {
   createAnalyticsClient,
-  trackFlagExposure,
   trackReferralEvent
 } from "@feature-flag-removal-sandbox/analytics";
-import { createFlagGate, getAllFlags, isFeatureEnabled } from "@feature-flag-removal-sandbox/feature-flags";
+import { getAllFlags, isFeatureEnabled } from "@feature-flag-removal-sandbox/feature-flags";
 import { staleCleanupNotes } from "@feature-flag-removal-sandbox/shared";
 
 import { QueueCard } from "./components/queue-card";
@@ -12,12 +11,6 @@ const analytics = createAnalyticsClient({
   appName: "admin",
   environment: "local"
 });
-
-const flagGate = createFlagGate({
-  appName: "admin",
-  environment: "local"
-});
-const bulkActionsEnabled = flagGate.isEnabled("admin_bulk_actions_v2");
 
 const invoicePdfRedesign = isFeatureEnabled("invoice_pdf_redesign", {
   appName: "admin",
@@ -30,18 +23,16 @@ const referralsAlias = isFeatureEnabled("referrals.revamp", {
 
 export function App() {
   const activeFlags = getAllFlags().filter((flag) => flag.status === "active");
-  const bulkActionLabel = bulkActionsEnabled ? "Use batched actions" : "Use per-row actions";
+  const bulkActionLabel = "Use batched actions";
   const referralsMode = referralsAlias ? "revamp alias still present" : "legacy only";
 
   analytics.track({
     name: "admin_dashboard_loaded",
     properties: {
-      bulkActionsEnabled,
       invoicePdfRedesign,
       referralsAlias
     }
   });
-  trackFlagExposure(analytics, "admin_bulk_actions_v2", { bulkActionsEnabled });
   trackReferralEvent(
     analytics,
     referralsAlias ? "referrals.revamp_banner_seen" : "referrals.legacy_link_shown",
@@ -58,7 +49,7 @@ export function App() {
         </p>
         <div className="badge-row">
           <span className="badge">
-            Bulk actions {bulkActionsEnabled ? "enabled" : "disabled"}
+            Bulk actions enabled
           </span>
           <span className="badge">Invoice PDF redesign {invoicePdfRedesign ? "active" : "off"}</span>
           <span className="badge">Referrals tools {referralsMode}</span>
@@ -72,11 +63,9 @@ export function App() {
           <p className="eyebrow">Admin branches</p>
           <h2>{bulkActionLabel}</h2>
           <ul>
-            <li>Table footer still checks `admin_bulk_actions_v2` before rendering select-all.</li>
             <li>Invoice export toast still changes wording under `invoice_pdf_redesign`.</li>
             <li>Referrals maintenance links still read `referrals.revamp` in one badge component.</li>
           </ul>
-          {/* TODO(flag-cleanup): bulk action footer is fully launched but still wrapped for no reason */}
         </section>
 
         <section className="card">
