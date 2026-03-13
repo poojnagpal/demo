@@ -51,7 +51,6 @@ function SearchStatus() {
 export function OperationsOverview() {
   const hasNewCheckout = flagGate.isEnabled("new_checkout");
   const stillCheckingLegacyAlias = flagGate.getSnapshot("new-checkout").enabled;
-  const onboardingExperiment = flagGate.isEnabled("new_user_onboarding_experiment");
   const showLegacyReferrals = isFeatureEnabled("legacy_referrals_flow", {
     appName: "web",
     environment: "local"
@@ -98,12 +97,12 @@ export function OperationsOverview() {
 
       <section className="panel">
         <p className="muted">Onboarding</p>
-        <div className="metric">{onboardingExperiment ? "4-step experiment" : "2-step baseline"}</div>
+        <div className="metric">4-step experiment</div>
         <p className="muted">
           New signup messaging still branches even though the experiment ended months ago.
         </p>
         <p className="muted">
-          Checklist module {onboardingExperiment ? "shows personalized tasks" : "uses static defaults"}.
+          Checklist module shows personalized tasks.
         </p>
       </section>
 
