@@ -1,15 +1,5 @@
 [
   {
-    "key": "new_checkout",
-    "owner": "growth-platform",
-    "description": "Controls the React checkout summary and promo code sidebar.",
-    "status": "safe_to_remove",
-    "createdAt": "2025-06-03",
-    "expiresAt": "2025-10-01",
-    "tags": ["checkout", "web", "experiment"],
-    "notes": "Original rollout completed and old flow should be dead."
-  },
-  {
     "key": "admin_bulk_actions_v2",
     "owner": "ops-admin",
     "description": "Enables batched invoice and account actions in admin.",
@@ -80,15 +70,6 @@
     "createdAt": "2025-11-02",
     "expiresAt": null,
     "tags": ["api", "database", "rollout"]
-  },
-  {
-    "key": "new-checkout",
-    "owner": "growth-platform",
-    "description": "Legacy alias key for checkout toggles still used in older components.",
-    "status": "alias_variant",
-    "createdAt": "2025-06-05",
-    "expiresAt": "2025-10-01",
-    "tags": ["checkout", "alias"]
   },
   {
     "key": "SEARCH_RERANKER_V1",

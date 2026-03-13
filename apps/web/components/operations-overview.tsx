@@ -1,6 +1,5 @@
 import {
   createAnalyticsClient,
-  trackCheckoutViewed,
   trackFlagExposure,
   trackReferralEvent
 } from "@feature-flag-removal-sandbox/analytics";
@@ -49,8 +48,6 @@ function SearchStatus() {
 }
 
 export function OperationsOverview() {
-  const hasNewCheckout = flagGate.isEnabled("new_checkout");
-  const stillCheckingLegacyAlias = flagGate.getSnapshot("new-checkout").enabled;
   const onboardingExperiment = flagGate.isEnabled("new_user_onboarding_experiment");
   const showLegacyReferrals = isFeatureEnabled("legacy_referrals_flow", {
     appName: "web",
@@ -65,11 +62,6 @@ export function OperationsOverview() {
     environment: "local"
   });
 
-  trackCheckoutViewed(analytics, {
-    newCheckout: hasNewCheckout,
-    aliasChecked: stillCheckingLegacyAlias,
-    cartValue
-  });
   trackReferralEvent(
     analytics,
     showLegacyReferrals ? "referrals.legacy_link_shown" : "referrals.revamp_banner_seen",
@@ -84,16 +76,8 @@ export function OperationsOverview() {
         <p className="muted">Checkout health</p>
         <div className="metric">{formatCurrency(cartValue)}</div>
         <p className="muted">
-          The modern checkout path is {hasNewCheckout ? "enabled" : "disabled"}, but the old copy branch
-          never got deleted.
+          CTA copy: {checkoutCopy.refreshedCta}
         </p>
-        <p className="muted">
-          CTA copy: {hasNewCheckout ? checkoutCopy.refreshedCta : checkoutCopy.legacyCta}
-        </p>
-        {stillCheckingLegacyAlias ? (
-          <p className="muted">Older components still probe the `new-checkout` alias.</p>
-        ) : null}
-        {/* TODO(flag-cleanup): remove legacy upsell slot once finance signs off on the checkout diff */}
       </section>
 
       <section className="panel">

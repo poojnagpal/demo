@@ -4,15 +4,14 @@ import { createFlagGate, getAllFlags, getFlagMetadata, isFeatureEnabled, normali
 
 describe("feature flag helpers", () => {
   it("returns all seeded flags", () => {
-    expect(getAllFlags()).toHaveLength(12);
+    expect(getAllFlags()).toHaveLength(10);
   });
 
   it("finds metadata by key", () => {
-    expect(getFlagMetadata("new_checkout")?.owner).toBe("growth-platform");
+    expect(getFlagMetadata("admin_bulk_actions_v2")?.owner).toBe("ops-admin");
   });
 
   it("normalizes alias keys for stale callers", () => {
-    expect(normalizeFlagKey("new-checkout")).toBe("new_checkout");
     expect(normalizeFlagKey("referrals.revamp")).toBe("legacy_referrals_flow");
   });
 
@@ -31,7 +30,7 @@ describe("feature flag helpers", () => {
       environment: "local"
     });
 
-    expect(gate.isEnabled("new_checkout")).toBe(true);
-    expect(gate.getSnapshot("new-checkout").normalizedKey).toBe("new_checkout");
+    expect(gate.isEnabled("admin_bulk_actions_v2")).toBe(true);
+    expect(gate.getSnapshot("referrals.revamp").normalizedKey).toBe("legacy_referrals_flow");
   });
 });
